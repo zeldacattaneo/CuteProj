@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Il tuo agente</title>
+  <meta name="theme-color" content="#0026ff">
+  <!-- Nessuna connessione in uscita e nessun invio di moduli: il sito non può spedire dati. -->
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+
+  <main id="chat" class="chat">
+    <header class="barra">
+      <span class="ritratto"><img data-avatar alt=""></span>
+      <h1>Il tuo agente</h1>
+    </header>
+    <div id="messaggi" class="messaggi" role="log" aria-live="polite" aria-label="Conversazione"></div>
+    <div id="opzioni" class="opzioni" role="group" aria-label="Scegli una risposta" tabindex="-1"></div>
+  </main>
+
+  <div id="veneziana" class="veneziana" aria-hidden="true"></div>
+
+  <section id="rivelazione" class="rivelazione" hidden aria-labelledby="rivelazione-titolo">
+    <div class="colonna">
+      <div id="finestra" class="finestra" aria-hidden="true"><img data-avatar alt=""></div>
+      <h2 id="rivelazione-titolo" tabindex="-1"></h2>
+      <p id="rivelazione-elenco"></p>
+      <ul id="accessi" class="accessi"></ul>
+      <div id="protetti-blocco" class="passo">
+        <h3 id="protetti-titolo"></h3>
+        <ul id="protetti" class="protetti"></ul>
+      </div>
+      <p id="chiusura" class="chiusura passo"></p>
+      <button id="avanti" class="chiaro passo" type="button">Che cosa puoi fare</button>
+    </div>
+  </section>
+
+  <section id="consigli" class="consigli" hidden aria-labelledby="consigli-titolo">
+    <div class="colonna">
+      <h2 id="consigli-titolo" tabindex="-1">Che cosa puoi fare</h2>
+      <ol>
+        <li>Concedi solo i permessi che servono al compito.</li>
+        <li>Preferisci quelli temporanei a quelli permanenti.</li>
+        <li>Tieni fuori i servizi con informazioni sensibili.</li>
+      </ol>
+      <div class="riquadro">
+        <h3>Questa chat è una simulazione</h3>
+        <p>Non ha inviato o salvato nulla. Un agente vero, con gli stessi permessi, avrebbe potuto leggere tutto questo.</p>
+        <p id="email-cancellata" hidden>Anche l’email che hai scritto è già stata cancellata.</p>
+      </div>
+      <button id="ricomincia" class="pieno" type="button">Ricomincia</button>
+    </div>
+  </section>
+
+  <noscript>Per usare questa chat serve JavaScript.</noscript>
+  <script src="scenari.js"></script>
+  <script src="riquadri.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>
